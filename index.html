@@ -156,6 +156,75 @@
         @media (prefers-reduced-motion: reduce) {
             .tw-scenery::before,.tw-scenery::after,.tw-scenery > span { animation:none!important; }
         }
+
+        /* Tournament broadcast visual system */
+        .tw-tournament{background:radial-gradient(ellipse at 12% 0%,#27335b 0,transparent 42%),radial-gradient(ellipse at 94% 35%,#3b2148 0,transparent 36%),linear-gradient(145deg,#101827,#151b30 55%,#111827);color:#f8fafc;padding:clamp(10px,2vw,24px);gap:12px}
+        .tw-tournament-header,.tw-feature-heading,.tw-bracket-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+        .tw-tournament-header{flex-shrink:0}
+        .tw-trophy-mark{display:grid;place-items:center;width:48px;height:48px;border:1px solid #fbbf2460;background:linear-gradient(145deg,#553b31,#231e33);border-radius:14px;font-size:26px;box-shadow:0 6px 24px #f59e0b1c}
+        .tw-eyebrow{font-size:10px;font-weight:800;letter-spacing:.18em;color:#a6aec9;text-transform:uppercase}
+        .tw-tournament-title{font-size:clamp(25px,3vw,42px);line-height:1;font-weight:950;letter-spacing:-.03em;color:#fff}
+        .tw-stat{min-width:92px;padding:5px 12px;border-left:1px solid #ffffff24;display:flex;flex-direction:column}
+        .tw-stat small{color:#a6aec9;font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+        .tw-stat strong{font-size:20px;line-height:1.2;font-weight:900;color:#fff}.tw-stat strong span{font-size:12px;color:#a6aec9}
+        .tw-quiet{background:#ffffff0b;border:1px solid #ffffff20;color:#e2e8f0;transition:background .2s,border-color .2s}
+        .tw-quiet:hover{background:#ffffff18;border-color:#94a3b8}
+        .tw-primary{background:linear-gradient(110deg,#fbbf24,#fb923c);color:#24152a;border:1px solid #fde68a75;box-shadow:0 6px 22px #fb923c29;transition:filter .2s,transform .2s}
+        .tw-primary:hover{filter:brightness(1.13);transform:translateY(-1px)}
+        .tw-phase-track{flex-shrink:0;background:#141d30a8;border:1px solid #ffffff12;border-radius:12px;padding:9px 12px}
+        .tw-phase-track-inner{display:flex;gap:8px;overflow-x:auto}
+        .tw-phase-step{display:flex;align-items:center;justify-content:center;gap:7px;flex:1;min-width:max-content;padding:6px 10px;color:#8794b3;font-size:11px;white-space:nowrap}
+        .tw-phase-step>span{display:grid;place-items:center;width:23px;height:23px;border:1px solid #ffffff20;border-radius:7px;font-size:11px;font-weight:800}
+        .tw-step-current{background:#fbbf2415;border-radius:8px;color:#fde68a}.tw-step-current>span{background:#fbbf24;color:#2d2031;border-color:#fbbf24}
+        .tw-step-done{color:#6ee7b7}.tw-step-done>span{background:#065f464f;border-color:#34d39966}
+        .tw-progress-line{height:3px;margin-top:8px;border-radius:99px;background:#ffffff13;overflow:hidden}.tw-progress-line>div{height:100%;background:linear-gradient(90deg,#34d399,#fbbf24);transition:width .5s}
+        .tw-feature-match{position:relative;flex-shrink:0;border:1px solid #fbbf2440;border-radius:18px;padding:clamp(12px,1.5vw,20px);background:radial-gradient(ellipse at 100% 0%,#78453055,transparent 55%),linear-gradient(120deg,#202c47,#20223b 60%,#38253f);box-shadow:0 10px 24px #02061736}
+        .tw-feature-final{border-color:#fbbf2480;background:radial-gradient(ellipse at 100% 0%,#b47a2c55,transparent 60%),linear-gradient(120deg,#2c2947,#382b42 55%,#50332a)}
+        .tw-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#fbbf24;box-shadow:0 0 12px #fbbf24;animation:tw-live 2.5s ease-in-out infinite}
+        @keyframes tw-live{50%{opacity:.55;box-shadow:0 0 3px #fbbf24}}
+        .tw-match-tag{font-size:11px;font-weight:700;padding:5px 9px;border-radius:7px;background:#0f172a65;border:1px solid #ffffff18;color:#d4d8e8}
+        .tw-feature-roster{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+        .tw-feature-player{width:clamp(76px,10vw,128px);min-width:0;border:1px solid #ffffff19;border-bottom:3px solid var(--player-color);border-radius:11px;background:#11182a;overflow:hidden;position:relative;transition:transform .2s}
+        .tw-feature-player:hover{transform:translateY(-3px)}.tw-feature-self{outline:2px solid #6ee7b7;outline-offset:2px}
+        .tw-portrait{height:clamp(60px,10vh,104px);position:relative;background:linear-gradient(145deg,var(--player-color),#20283d);overflow:hidden}
+        .tw-portrait img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block}
+        .tw-portrait:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,#0b102b85);pointer-events:none}
+        .tw-portrait span{position:absolute;bottom:5px;left:5px;z-index:1;font-size:9px;font-weight:900;letter-spacing:.08em;background:#0b1224d9;padding:2px 5px;border-radius:4px;color:#fff}
+        .tw-feature-self .tw-portrait span{background:#34d399;color:#092b26}
+        .tw-player-info{padding:7px 8px;display:flex;flex-direction:column;min-width:0}
+        .tw-player-info strong,.tw-player-info small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+        .tw-player-info strong{font-size:12px;color:#f8fafc}.tw-player-info small{font-size:10px;color:#a5b4ce}
+        .tw-feature-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+        .tw-bracket-panel,.tw-tournament-panel{background:#10182bd9;border:1px solid #ffffff18;border-radius:16px;box-shadow:0 10px 26px #02061738}
+        .tw-bracket-toolbar{padding:10px 14px;border-bottom:1px solid #ffffff12;flex-shrink:0}
+        .tw-bracket-scroll{min-height:180px;background-image:radial-gradient(#91a5d322 1px,transparent 1px);background-size:20px 20px}
+        .tw-bracket-lines{position:absolute;inset:0;pointer-events:none;overflow:visible}
+        .tw-bracket-lines path{fill:none;stroke:#596681;stroke-width:2;stroke-linejoin:round}.tw-bracket-lines .tw-line-done{stroke:#34d399;opacity:.72}
+        .tw-column-title{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#1f2b42;border:1px solid #ffffff16;border-radius:10px}
+        .tw-column-title>span{font-size:19px;color:#a4b2d0;font-weight:900}.tw-column-title strong,.tw-column-title small{display:block}.tw-column-title strong{font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.05em}.tw-column-title small{font-size:10px;color:#a6aec9}
+        .tw-column-current{border-color:#fbbf2466;background:#4b3a31}.tw-column-current>span{color:#fbbf24}
+        .tw-match-card{position:absolute;left:0;width:100%;background:linear-gradient(145deg,#253149,#151e31);border:1px solid #52617d66;border-radius:12px;padding:10px;box-shadow:0 8px 18px #02061744}
+        .tw-match-current{border:2px solid #fbbf24;box-shadow:0 0 22px #fbbf242e,0 8px 20px #02061766}
+        .tw-match-done{border-color:#34d39966}.tw-match-future{background:#182236}
+        .tw-card-header{display:flex;align-items:center;justify-content:space-between;font-size:10px;letter-spacing:.06em;padding:1px 2px 9px;color:#a6aec9}.tw-card-header span{font-size:9px;font-weight:900;color:#9aa8c3}
+        .tw-match-current .tw-card-header span{color:#fde68a}.tw-match-done .tw-card-header span{color:#6ee7b7}
+        .tw-card-roster{display:flex;flex-direction:column;gap:4px}
+        .tw-bracket-player{display:flex;align-items:center;gap:7px;height:33px;padding:3px 6px;border-radius:6px;border-left:3px solid var(--player-color);background:#0d1526ad;min-width:0}
+        .tw-mini-avatar{width:25px;height:25px;flex-shrink:0;border-radius:5px;background:#334155;overflow:hidden}.tw-mini-avatar img{width:100%;height:100%;object-fit:cover}
+        .tw-bracket-name{font-size:12px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;color:#e2e8f0}
+        .tw-qualified{background:#064e3b65;border-left-color:#34d399}.tw-qualified-icon{color:#6ee7b7}.tw-lost-icon{color:#a3a9bc}.tw-out .tw-mini-avatar{filter:grayscale(1);opacity:.65}.tw-out .tw-bracket-name{color:#9aa8bd}
+        .tw-empty{border-left-color:#43506a;background:#ffffff05}.tw-empty-slot{display:grid;place-items:center;width:25px;height:25px;border:1px dashed #61708e;border-radius:5px;color:#8492ac;font-size:11px}.tw-empty .tw-bracket-name{color:#8492ac;font-weight:500;font-style:italic}
+        .tw-you-label{color:#a7f3d0;font-size:9px;font-weight:900}.tw-bracket-legend{display:flex;gap:14px;flex-wrap:wrap;padding:9px 14px;border-top:1px solid #ffffff12;color:#a6aec9;font-size:10px;flex-shrink:0}
+        .tw-bracket-legend span{display:flex;align-items:center;gap:5px}.tw-bracket-legend i{width:7px;height:7px;border-radius:50%}
+        .tw-champion-page{background:radial-gradient(ellipse at 50% 12%,#744a2c,#29233d 45%,#111827 85%)}
+        .tw-champion-panel{position:relative;isolation:isolate;overflow:hidden;border:1px solid #fbbf2466;background:linear-gradient(145deg,#302b46f5,#1a2338 60%,#302638);box-shadow:0 20px 90px #0007}
+        .tw-champion-title{color:#fcd34d;text-shadow:0 0 30px #f59e0b55;letter-spacing:-.04em}
+        .tw-winner-halo{border-radius:50%;padding:10px;background:conic-gradient(#fbbf24,#fde68a,#925f24,#fbbf24);box-shadow:0 0 55px #fbbf2455}
+        .tw-champion-sparks{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}.tw-champion-sparks i{position:absolute;width:5px;height:5px;border-radius:1px;background:#fcd34d;box-shadow:0 0 9px #fbbf24;animation:tw-spark 5s ease-in-out infinite}
+        @keyframes tw-spark{0%,100%{opacity:.2;transform:translateY(0) rotate(0)}50%{opacity:.8;transform:translateY(25px) rotate(90deg)}}
+        .tw-recap-player{background:#ffffff07;border:1px solid #ffffff12;border-radius:11px;padding:8px}
+        @media(max-width:640px){.tw-stat{min-width:70px;padding:4px 8px}.tw-stat strong{font-size:16px}.tw-feature-roster{gap:6px}.tw-feature-player{width:calc(25% - 6px)}.tw-tournament{gap:8px}.tw-bracket-panel{min-height:330px}.tw-bracket-legend{gap:8px}}
+        @media(prefers-reduced-motion:reduce){.tw-live-dot,.tw-champion-sparks i{animation:none}.tw-feature-player,.tw-primary,.tw-progress-line>div{transition:none}}
     </style>
 </head>
 <body class="bg-slate-900 text-slate-100 no-select overflow-hidden">
@@ -1308,6 +1377,18 @@
             const isHost = room.hostId === user.uid;
             const { phases, currentPhase, currentMatch } = room.tournament;
             const [zoom, setZoom] = React.useState(room.config.tournamentSize >= 128 ? 0.75 : 1);
+            const bracketScroll = useRef(null);
+            const currentCard = useRef(null);
+            const totalMatches = phases.reduce((sum, p) => sum + p.matches.length, 0);
+            const completedMatches = phases.reduce((sum, p) => sum + p.matches.filter(m => m.completed).length, 0);
+            const progress = totalMatches ? Math.round(completedMatches / totalMatches * 100) : 0;
+            const focusMatch = () => {
+                if (currentCard.current && bracketScroll.current) {
+                    const card = currentCard.current.getBoundingClientRect();
+                    const viewport = bracketScroll.current.getBoundingClientRect();
+                    bracketScroll.current.scrollBy({left: card.left - viewport.left - (viewport.width - card.width)/2, top: card.top - viewport.top - (viewport.height - card.height)/2, behavior:'smooth'});
+                }
+            };
             
             if (currentPhase >= phases.length) {
                 const finalPhase = phases[phases.length - 1];
@@ -1321,27 +1402,29 @@
                     const phase = phases[i];
                     const eliminatedHere = [];
                     phase.matches.forEach(m => {
-                        m.players.forEach(p => { if (!m.winners.includes(p) && room.players[p]) eliminatedHere.push(room.players[p]); });
+                        m.players.forEach(p => { if ((i === phases.length - 1 ? p !== winnerId : !m.winners.includes(p)) && room.players[p]) eliminatedHere.push(room.players[p]); });
                     });
                     if (eliminatedHere.length > 0) {
                         let phaseTitle = `Eliminati in ${phase.name}`;
-                        if (i === phases.length - 1) phaseTitle = "Sconfitto in Finalissima (2° Posto)";
-                        else if (i === phases.length - 2) phaseTitle = "Eliminati in Top 4";
+                        if (i === phases.length - 1) phaseTitle = "Gli altri finalisti";
                         recap.push({ title: phaseTitle, players: eliminatedHere, color: i === phases.length - 1 ? 'text-slate-300' : 'text-slate-500' });
                     }
                 }
 
                 return (
-                    <div className="h-[100dvh] w-full flex justify-center items-start bg-slate-950 p-4 md:p-8 overflow-y-auto custom-scrollbar">
-                      <div className="bg-slate-800 p-6 md:p-8 rounded-3xl border-4 border-orange-500 shadow-2xl max-w-4xl w-full flex flex-col items-center my-auto">
-                          <h1 className="text-5xl md:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600 mb-8 text-center">CAMPIONE!</h1>
-                          <div className="relative mb-6">
-                              <img src={CHARACTERS.find(c=>c.id===winner.charId)?.i} className="w-48 h-48 rounded-full border-8 border-yellow-400 object-cover shadow-[0_0_40px_rgba(250,204,21,0.6)]" />
+                    <div className="tw-tournament tw-champion-page h-[100dvh] w-full flex justify-center items-start p-4 md:p-8 overflow-y-auto custom-scrollbar">
+                      <div className="tw-champion-panel p-6 md:p-10 rounded-3xl max-w-5xl w-full flex flex-col items-center my-auto">
+                          <div className="tw-champion-sparks" aria-hidden="true">{Array.from({length:24},(_,i)=><i key={i} style={{left:`${(i*37)%100}%`,top:`${(i*19)%70}%`,animationDelay:`${(i%9)*-.5}s`}}/>)}</div>
+                          <div className="tw-eyebrow text-amber-300 mb-3">TERRITORY WAR / HALL OF FAME</div>
+                          <h1 className="tw-champion-title text-5xl md:text-7xl font-black mb-8 text-center">CAMPIONE!</h1>
+                          <div className="tw-winner-halo relative mb-6">
+                              <img src={CHARACTERS.find(c=>c.id===winner.charId)?.i} className="relative w-48 h-48 rounded-full border-4 border-yellow-300 object-cover" />
                               <div className="absolute -bottom-4 left-1/2 transform -translate-x-1/2 text-5xl">🏆</div>
                           </div>
-                          <h2 className="text-4xl font-black mb-10 text-center" style={{color: winner.color}}>{winner.n}</h2>
+                          <h2 className="text-4xl font-black mb-2 text-center text-white">{winner.n}</h2>
+                          <p className="text-amber-200/80 text-sm mb-8 uppercase tracking-widest">{CHARACTERS.find(c=>c.id===winner.charId)?.n} · Vincitore del torneo</p>
 
-                          <div className="w-full bg-slate-900 rounded-2xl p-6 border border-slate-700">
+                          <div className="tw-tournament-panel w-full rounded-2xl p-5 md:p-6">
                               <h3 className="text-2xl font-bold text-center text-slate-400 mb-6">Hall of Fame - Riepilogo</h3>
                               <div className="space-y-6">
                                   {recap.map((r, i) => (
@@ -1351,8 +1434,8 @@
                                               {r.players.map(p => {
                                                   if(!p) return null;
                                                   return (
-                                                      <div key={p.id} className="flex flex-col items-center opacity-80">
-                                                          <img src={CHARACTERS.find(c=>c.id===p.charId)?.i} className="w-12 h-12 rounded-full border-2 object-cover grayscale" style={{borderColor: p.color}} />
+                                                      <div key={p.id} className="tw-recap-player flex flex-col items-center">
+                                                          <img src={CHARACTERS.find(c=>c.id===p.charId)?.i} className="w-14 h-14 rounded-xl border-2 object-cover" style={{borderColor: p.color}} />
                                                           <span className="text-xs font-bold mt-1 text-slate-400 truncate w-16 text-center">{p.n}</span>
                                                       </div>
                                                   )
@@ -1362,7 +1445,7 @@
                                   ))}
                               </div>
                           </div>
-                          {isHost && ( <button onClick={() => updateDoc(doc(getCollectionRef(), room.id), {status: 'lobby'})} className="mt-8 bg-indigo-600 px-10 py-4 rounded-xl font-black text-xl hover:bg-indigo-500 hover:scale-105 transition-all shrink-0">Torna alla Lobby</button> )}
+                          {isHost && ( <button onClick={() => updateDoc(doc(getCollectionRef(), room.id), {status: 'lobby'})} className="tw-primary mt-8 px-10 py-4 rounded-xl font-black text-lg shrink-0">Torna alla Lobby</button> )}
                           <button onClick={onLeave} className="mt-6 text-slate-400 hover:text-red-400 transition-colors underline font-bold">Esci al Menù Principale</button>
                       </div>
                   </div>
@@ -1432,162 +1515,112 @@
                 await updateDoc(doc(getCollectionRef(), room.id), updates);
             };
 
+            const isFinal = currentPhase === phases.length - 1;
+            const cardWidth = room.config.tournamentSize >= 128 ? 292 : 260;
+            const columnGap = 54;
+            const headerHeight = 66;
+            const baseSlotHeight = Math.max(164, 94 + Math.max(...phases.map(p=>p.matchSize))*37);
+            const bracketHeight = baseSlotHeight * phases[0].matches.length;
+            const bracketWidth = phases.length * cardWidth + (phases.length-1) * columnGap;
+            const positionY = (phaseIndex, matchIndex) => headerHeight + (matchIndex + .5) * bracketHeight / phases[phaseIndex].matches.length;
+
             return (
-                <div className="h-[100dvh] bg-slate-950 text-slate-100 flex flex-col p-4 md:p-8 overflow-hidden">
-                    <div className="shrink-0 mb-4 md:mb-6 text-center relative">
-                        <button onClick={onLeave} className="absolute left-0 top-0 md:top-2 text-xs font-bold text-red-400 bg-red-950/30 px-3 py-2 rounded border border-red-500/30 hover:bg-red-900/50 transition-colors" title="Esci dalla stanza">🚪 Esci</button>
-                        <h1 className="text-3xl md:text-4xl font-black text-orange-500 tracking-wider">TABELLONE TORNEO</h1>
-                        <p className="text-slate-400 text-sm md:text-base">Tutti i match e le fasi della competizione</p>
+                <div className="tw-tournament h-[100dvh] text-slate-100 flex flex-col overflow-y-auto custom-scrollbar">
+                    <header className="tw-tournament-header">
+                        <div className="flex items-center gap-3 min-w-0">
+                            <button onClick={onLeave} className="tw-quiet px-3 py-2 rounded-lg text-xs font-bold shrink-0" title="Esci dalla stanza">‹ Esci</button>
+                            <div className="tw-trophy-mark" aria-hidden="true">🏆</div>
+                            <div className="min-w-0">
+                                <div className="tw-eyebrow">TERRITORY WAR / COMPETIZIONE</div>
+                                <h1 className="tw-tournament-title">TORNEO</h1>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-2 sm:gap-4 flex-wrap">
+                            <div className="tw-stat"><small>Concorrenti</small><strong>{room.config.tournamentSize}</strong></div>
+                            <div className="tw-stat"><small>Match conclusi</small><strong>{completedMatches}<span> / {totalMatches}</span></strong></div>
+                            <div className="tw-stat"><small>Formato</small><strong>{room.config.tournamentStyle === 'corsa' ? 'Corsa' : 'Battaglia'}</strong></div>
+                        </div>
+                    </header>
+
+                    <div className="tw-phase-track" aria-label="Progressione del torneo">
+                        <div className="tw-phase-track-inner">
+                            {phases.map((p,i)=><div key={i} className={'tw-phase-step '+(i===currentPhase?'tw-step-current':i<currentPhase?'tw-step-done':'')}><span>{i<currentPhase?'✓':i===phases.length-1?'★':String(i+1).padStart(2,'0')}</span><b>{p.name}</b></div>)}
+                        </div>
+                        <div className="tw-progress-line"><div style={{width:progress+'%'}}/></div>
                     </div>
-                    
-                    <div className="bg-slate-800 p-4 md:p-6 rounded-3xl border border-slate-700 shadow-2xl mb-4 md:mb-6 shrink-0">
-                        <h2 className="text-lg md:text-xl font-bold mb-4 text-center text-white">
-                            <span className="text-orange-400">{phase.name}</span> • Match in evidenza ({currentMatch + 1}/{phase.matches.length})
-                        </h2>
-                        <div className="flex flex-wrap justify-center gap-2 md:gap-4 mb-4 md:mb-6">
-                            {match.players.map(pid => {
-                                const p = room.players[pid]; if(!p) return null; const c = CHARACTERS.find(x => x.id === p.charId);
-                                return (
-                                    <div key={pid} className="flex flex-col items-center bg-slate-700 p-2 md:p-3 rounded-xl shadow border-b-4 w-24 md:w-32" style={{borderColor: p.color}}>
-                                        <img src={c?.i} className="w-10 h-10 md:w-14 md:h-14 rounded-full object-cover mb-2 border-2" style={{borderColor: p.color}} />
-                                        <span className="font-bold text-center text-xs md:text-sm truncate w-full" style={{color: p.color}}>{p.n}</span>
-                                        {pid === user.uid && <span className="mt-1 bg-emerald-600 text-white text-[10px] px-2 py-0.5 rounded-full">TU SEI QUI</span>}
-                                    </div>
-                                );
+
+                    <section className={'tw-feature-match '+(isFinal?'tw-feature-final':'')}>
+                        <div className="tw-feature-heading">
+                            <div>
+                                <div className="tw-eyebrow text-amber-300">{isFinal?'GRAN FINALE':'PROSSIMO MATCH'} <span className="tw-live-dot"/></div>
+                                <h2 className="text-xl md:text-3xl font-black tracking-tight">{phase.name} <span className="text-slate-400 text-sm font-bold">/ {currentMatch+1} di {phase.matches.length}</span></h2>
+                            </div>
+                            <div className="flex gap-2 items-center flex-wrap">
+                                <span className="tw-match-tag">{match.players.length} concorrenti</span>
+                                <span className="tw-match-tag">{isUserPlaying?'Il tuo match':'Spettatore'}</span>
+                            </div>
+                        </div>
+                        <div className="tw-feature-roster">
+                            {match.players.map(pid=>{
+                                const p=room.players[pid]; if(!p) return null;
+                                const c=CHARACTERS.find(x=>x.id===p.charId);
+                                return <div key={pid} className={'tw-feature-player '+(pid===user.uid?'tw-feature-self':'')} style={{'--player-color':p.color||'#94a3b8'}}>
+                                    <div className="tw-portrait">{c?.i && <img src={c.i} alt="" loading="lazy"/>}<span>{pid===user.uid?'TU':p.isBot?'BOT':'PLAYER'}</span></div>
+                                    <div className="tw-player-info"><strong title={p.n}>{p.n}</strong><small>{c?.n||'Personaggio'}</small></div>
+                                </div>;
                             })}
                         </div>
-                        <div className="flex justify-center max-w-xl mx-auto">
-                            {isHost ? (
-                                <div className="flex flex-col sm:flex-row gap-3 md:gap-4 w-full">
-                                    {isAllBots && ( <button onClick={simulateMatch} className="flex-1 bg-slate-600 hover:bg-slate-500 text-white font-bold py-3 md:py-4 rounded-xl transition-all shadow-md">⚡ Simula e Mostra Risultati</button> )}
-                                    <button onClick={startMatch} className="flex-1 bg-orange-600 hover:bg-orange-500 text-white font-bold py-3 md:py-4 rounded-xl shadow-[0_0_20px_rgba(249,115,22,0.4)] text-base md:text-lg transition-all">
-                                        {isUserPlaying ? '👉 ENTRA E GIOCA' : '👁️ OSSERVA MATCH'}
-                                    </button>
-                                </div>
-                            ) : (
-                                <div className="text-base md:text-lg text-slate-400 animate-pulse text-center bg-slate-900 px-6 py-4 rounded-xl w-full">
-                                    {isUserPlaying ? "L'Host sta per avviare la tua partita..." : "Attendi, l'host sta avviando il tavolo. (Potrai osservare)"}
-                                </div>
-                            )}
+                        <div className="tw-feature-actions">
+                            {isHost ? <>
+                                {isAllBots && <button onClick={simulateMatch} className="tw-quiet px-5 py-3 rounded-xl font-bold text-sm">⚡ Simula match</button>}
+                                <button onClick={startMatch} className="tw-primary px-6 py-3 rounded-xl font-black text-sm md:text-base">{isUserPlaying?'▶ ENTRA E GIOCA':'▶ OSSERVA MATCH'}</button>
+                            </> : <div className="text-sm text-slate-300 text-center">{isUserPlaying?"L'host sta per avviare la tua partita…":"In attesa dell'host · Potrai osservare il match"}</div>}
                         </div>
-                    </div>
+                    </section>
 
-                    <div className="flex-1 bg-slate-800 rounded-3xl border border-slate-700 p-4 md:p-6 flex flex-col overflow-hidden">
-                        {/* Controlli di ridimensionamento dinamico (Zoom) per Tornei grandi */}
-                        <div className="flex items-center justify-end gap-2 mb-4 shrink-0 bg-slate-900/40 p-2 rounded-xl border border-slate-700/50 max-w-max ml-auto">
-                            <span className="text-xs text-slate-400 font-bold mr-2">Zoom Bracket:</span>
-                            <button onClick={() => setZoom(z => Math.max(0.4, z - 0.1))} className="bg-slate-700 hover:bg-slate-600 w-8 h-8 rounded-lg font-bold flex items-center justify-center text-lg">-</button>
-                            <span className="text-sm font-black text-orange-400 w-12 text-center">{Math.round(zoom * 100)}%</span>
-                            <button onClick={() => setZoom(z => Math.min(1.5, z + 0.1))} className="bg-slate-700 hover:bg-slate-600 w-8 h-8 rounded-lg font-bold flex items-center justify-center text-lg">+</button>
-                            <button onClick={() => setZoom(room.config.tournamentSize >= 128 ? 0.75 : 1)} className="text-[10px] bg-slate-850 hover:bg-slate-700 px-2.5 py-1.5 rounded ml-2 font-bold transition-colors">Reset</button>
+                    <section className="tw-bracket-panel flex flex-col flex-1 min-h-[300px] overflow-hidden">
+                        <div className="tw-bracket-toolbar">
+                            <div><div className="tw-eyebrow">ROAD TO THE FINAL</div><h2 className="text-lg md:text-xl font-black">Tabellone ufficiale</h2></div>
+                            <div className="flex items-center gap-2 flex-wrap">
+                                <button onClick={focusMatch} className="tw-quiet px-3 py-2 rounded-lg text-xs font-bold">◎ Match attuale</button>
+                                <button onClick={()=>setZoom(z=>Math.max(.4,Math.round((z-.1)*100)/100))} aria-label="Riduci zoom" className="tw-quiet w-8 h-8 rounded-lg font-bold">−</button>
+                                <button onClick={()=>setZoom(room.config.tournamentSize>=128?.75:1)} title="Ripristina zoom" className="text-xs font-bold text-amber-200 min-w-[42px]">{Math.round(zoom*100)}%</button>
+                                <button onClick={()=>setZoom(z=>Math.min(1.5,Math.round((z+.1)*100)/100))} aria-label="Aumenta zoom" className="tw-quiet w-8 h-8 rounded-lg font-bold">+</button>
+                            </div>
                         </div>
-                        <div className="flex-1 overflow-auto custom-scrollbar">
-                            {(() => {
-                                const firstPhase = phases[0];
-                                const baseSlotHeight = Math.max(160, 32 + (firstPhase.matchSize * 36) + 36);
-                                const totalBracketHeight = baseSlotHeight * firstPhase.matches.length;
-                                return (
-                                    <div 
-                                        className="flex gap-10 min-w-max transition-transform duration-200"
-                                        style={{ 
-                                            transform: `scale(${zoom})`, 
-                                            transformOrigin: 'top left', 
-                                            height: `${totalBracketHeight * zoom}px`, 
-                                            minHeight: '100%',
-                                            width: 'max-content' 
-                                        }}
-                                    >
-                                        {phases.map((ph, pIdx) => {
-                                            const currentSlotHeight = baseSlotHeight * Math.pow(2, pIdx);
-                                            return (
-                                                <div key={pIdx} className={`flex flex-col relative transition-all duration-300 ${room.config.tournamentSize >= 128 ? 'w-[320px]' : 'w-[260px]'}`}>
-                                                    <div className="text-center font-black text-slate-500 uppercase tracking-widest border-b-2 border-slate-700 pb-2 mb-4 shrink-0">{ph.name}</div>
-                                                    <div className="relative flex-1" style={{ height: `${totalBracketHeight}px` }}>
-                                                        {ph.matches.map((m, mIdx) => {
-                                                            const isCurrentMatch = pIdx === currentPhase && mIdx === currentMatch;
-                                                            const isPastMatch = m.completed;
-                                                            const isFutureMatch = pIdx > currentPhase || (pIdx === currentPhase && mIdx > currentMatch);
-                                                            return (
-                                                                <div 
-                                                                    key={mIdx} 
-                                                                    className="absolute left-0 w-full flex items-center justify-center pointer-events-none"
-                                                                    style={{ 
-                                                                        top: `${mIdx * currentSlotHeight}px`, 
-                                                                        height: `${currentSlotHeight}px` 
-                                                                    }}
-                                                                >
-                                                                    <div className="w-full relative px-2 pointer-events-auto">
-                                                                        {}
-                                                                        {/* Linea orizzontale in uscita a destra verso il turno successivo */}
-                                                                        {pIdx < phases.length - 1 && (
-                                                                            <div 
-                                                                                className="absolute border-t-2 border-slate-600 pointer-events-none" 
-                                                                                style={{ 
-                                                                                    right: '-20px', 
-                                                                                    top: '50%', 
-                                                                                    width: '20px',
-                                                                                    zIndex: 0
-                                                                                }} 
-                                                                            />
-                                                                        )}
-                                                                        {/* Linea verticale a destra per unire i due rami dello scontro */}
-                                                                        {pIdx < phases.length - 1 && (
-                                                                            <div 
-                                                                                className="absolute border-r-2 border-slate-600 pointer-events-none" 
-                                                                                style={{ 
-                                                                                    right: '-20px', 
-                                                                                    top: mIdx % 2 === 0 ? '50%' : 'auto', 
-                                                                                    bottom: mIdx % 2 !== 0 ? '50%' : 'auto', 
-                                                                                    height: `${currentSlotHeight / 2}px`,
-                                                                                    zIndex: 0
-                                                                                }} 
-                                                                            />
-                                                                        )}
-                                                                        {/* Linea orizzontale in ingresso a sinistra dal turno precedente */}
-                                                                        {pIdx > 0 && (
-                                                                            <div 
-                                                                                className="absolute border-t-2 border-slate-600 pointer-events-none" 
-                                                                                style={{ 
-                                                                                    left: '-20px', 
-                                                                                    top: '50%', 
-                                                                                    width: '20px',
-                                                                                    zIndex: 0
-                                                                                }} 
-                                                                            />
-                                                                        )}
-
-                                                                        {/* Match Card del Torneo */}
-                                                                        <div className={`relative bg-slate-900 rounded-xl p-3 border-2 transition-all ${isCurrentMatch ? 'border-orange-500 shadow-[0_0_15px_rgba(249,115,22,0.5)] scale-105 z-10' : ''} ${isPastMatch ? 'border-emerald-600/50 opacity-70' : ''} ${isFutureMatch ? 'border-slate-700/50' : ''}`}>
-                                                                            <div className="text-xs text-slate-500 mb-2 font-bold flex justify-between items-center">
-                                                                                <span>Match {mIdx + 1}</span>
-                                                                                {isCurrentMatch && <span className="text-[9px] bg-orange-600 text-white px-1 py-0.5 rounded font-black tracking-wider animate-pulse">Live</span>}
-                                                                            </div>
-                                                                            <div className="flex flex-col gap-1.5">
-                                                                                {Array.from({length: ph.matchSize}).map((_, slotIdx) => {
-                                                                                    const pid = m.players[slotIdx]; const player = pid ? room.players[pid] : null; const char = player ? CHARACTERS.find(c => c.id === player.charId) : null;
-                                                                                    const isWinner = m.winners?.includes(pid); const isEliminated = m.completed && !isWinner;
-                                                                                    return (
-                                                                                        <div key={slotIdx} className={`flex items-center gap-2 px-2 py-1 rounded bg-slate-800 ${isEliminated ? 'opacity-40 grayscale line-through' : ''} ${isWinner ? 'bg-emerald-900/40 ring-1 ring-emerald-500/50' : ''}`}>
-                                                                                            {player ? ( <><img src={char?.i} className="w-6 h-6 rounded-full object-cover shrink-0 border" style={{borderColor: player.color}} /><span className="text-sm font-bold truncate" style={{color: isEliminated ? '#94a3b8' : player.color}}>{player.n}</span></>
-                                                                                            ) : ( <span className="text-sm text-slate-600 italic px-8">TBD</span> )}
-                                                                                        </div>
-                                                                                    );
-                                                                                })}
-                                                                            </div>
-                                                                        </div>
-                                                                    </div>
-                                                                </div>
-                                                            );
-                                                        })}
-                                                    </div>
+                        <div ref={bracketScroll} className="tw-bracket-scroll flex-1 overflow-auto custom-scrollbar">
+                            <div style={{width:bracketWidth*zoom+32,height:(bracketHeight+headerHeight)*zoom+32,position:'relative',minWidth:'100%'}}>
+                                <div style={{position:'absolute',top:16,left:16,width:bracketWidth,height:bracketHeight+headerHeight,transform:`scale(${zoom})`,transformOrigin:'top left'}}>
+                                    <svg className="tw-bracket-lines" width={bracketWidth} height={bracketHeight+headerHeight} aria-hidden="true">
+                                        {phases.slice(0,-1).flatMap((ph,i)=>ph.matches.map((m,j)=>{
+                                            const next=phases[i+1];const target=Math.floor(j*next.matches.length/ph.matches.length);
+                                            const x1=i*(cardWidth+columnGap)+cardWidth,x2=x1+columnGap,mid=x1+columnGap/2;
+                                            return <path key={i+'-'+j} d={`M ${x1} ${positionY(i,j)} H ${mid} V ${positionY(i+1,target)} H ${x2}`} className={m.completed?'tw-line-done':''}/>;
+                                        }))}
+                                    </svg>
+                                    {phases.map((ph,i)=><div key={i} style={{position:'absolute',top:0,left:i*(cardWidth+columnGap),width:cardWidth,height:'100%'}}>
+                                        <div className={'tw-column-title '+(i===currentPhase?'tw-column-current':'')}><span>{i===phases.length-1?'🏆':'0'+(i+1)}</span><div><strong>{ph.name}</strong><small>{ph.matches.filter(m=>m.completed).length}/{ph.matches.length} match conclusi</small></div></div>
+                                        {ph.matches.map((m,j)=>{
+                                            const current=i===currentPhase&&j===currentMatch;
+                                            return <article key={j} ref={current?currentCard:null} className={'tw-match-card '+(current?'tw-match-current':m.completed?'tw-match-done':'tw-match-future')} style={{top:positionY(i,j),transform:'translateY(-50%)'}}>
+                                                <div className="tw-card-header"><strong>MATCH {String(j+1).padStart(2,'0')}</strong><span>{current?'● IN ARRIVO':m.completed?'✓ CONCLUSO':'IN ATTESA'}</span></div>
+                                                <div className="tw-card-roster">
+                                                    {Array.from({length:ph.matchSize},(_,k)=>{
+                                                        const pid=m.players[k];const p=pid?room.players[pid]:null;const c=p?CHARACTERS.find(ch=>ch.id===p.charId):null;
+                                                        const won=m.completed&&m.winners?.includes(pid),lost=m.completed&&p&&!won;
+                                                        return <div key={k} className={'tw-bracket-player '+(won?'tw-qualified':lost?'tw-out':!p?'tw-empty':'')} style={{'--player-color':p?.color||'#475569'}}>
+                                                            {p?<><div className="tw-mini-avatar">{c?.i&&<img src={c.i} alt="" loading="lazy"/>}</div><span className="tw-bracket-name" title={p.n}>{p.n}</span>{pid===user.uid&&<small className="tw-you-label">TU</small>}{won&&<b className="tw-qualified-icon">✓</b>}{lost&&<b className="tw-lost-icon">×</b>}</>:<><span className="tw-empty-slot">?</span><span className="tw-bracket-name">Da qualificare</span></>}
+                                                        </div>;
+                                                    })}
                                                 </div>
-                                            );
+                                            </article>;
                                         })}
-                                    </div>
-                                );
-                            })()}
+                                    </div>)}
+                                </div>
+                            </div>
                         </div>
-                    </div>
+                        <footer className="tw-bracket-legend"><span><i className="bg-amber-400"/> Match attuale</span><span><i className="bg-emerald-400"/> Qualificato</span><span><i className="bg-slate-500"/> In attesa / eliminato</span><span className="ml-auto">Scorri per esplorare il tabellone</span></footer>
+                    </section>
                 </div>
             );
         }
@@ -2596,7 +2629,7 @@
               {/* SCHERMATA RISULTATI */}
               {isGameEnded && showResultsModal && (
                   <div className="absolute inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-                      <div className="bg-slate-800 p-6 md:p-10 rounded-3xl border border-slate-600 shadow-2xl max-w-4xl w-full max-h-full overflow-y-auto flex flex-col items-center custom-scrollbar">
+                      <div className={`p-6 md:p-10 rounded-3xl shadow-2xl max-w-4xl w-full max-h-full overflow-y-auto flex flex-col items-center custom-scrollbar ${isTournament ? "tw-champion-panel" : "bg-slate-800 border border-slate-600"}`}>
                           <h1 className="text-4xl md:text-5xl font-black text-center mb-8 text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-yellow-600">{isTournament ? 'RISULTATI DEL MATCH' : 'FINE PARTITA!'}</h1>
                           {isTournament ? (
                               <div className="flex flex-col md:flex-row gap-6 w-full">
