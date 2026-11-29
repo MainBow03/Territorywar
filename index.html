@@ -1494,6 +1494,9 @@
                 return accepted;
             };
 
+            const finishBotTurn = async () => {
+                if (!await nextTurn()) throw new Error('Unable to finish bot turn');
+            };
             const botPlay = async () => {
               const delay = (ms) => new Promise(res => setTimeout(res, ms));
               
@@ -1528,7 +1531,7 @@
                   updates[`players.${activePlayerId}.modifier`] = 0;
                   updates.globalAction = { msg: `🔮 La Stregoneria distrugge ${toDestroy.length} territori di ${activePlayer?.n}!`, id: Date.now() };
                   
-                  if (await writeBotUpdate(updates)) await nextTurn();
+                  if (await writeBotUpdate(updates)) await finishBotTurn();
                    return;
               }
 
@@ -1539,7 +1542,7 @@
               let playable = getPlayableTiles(sourcePlayerId, room.board || {}, boardSize, room.config.invasionMode, activePlayerId, isModeInfezione, room.players, room.round, currentPos);
               
               if (playable.length === 0) {
-                await nextTurn();
+                await finishBotTurn();
                 return;
               }
 
@@ -1792,7 +1795,7 @@
 
                if (isCancelled) return;
 
-              await nextTurn();
+              await finishBotTurn();
              };
 
              // Recover the turn if an item write fails or a bot stops responding.
@@ -1864,6 +1867,7 @@
 
           const nextTurn = async (extraTurn = false) => {
              const expected = room;
+             for (let attempt = 0; attempt < 3; attempt++) {
              try {
              await runTransaction(db, async tx => {
              const snap = await tx.get(boardRef);
@@ -1894,7 +1898,12 @@
 
              const checkIsOut = (pid) => room.players[pid]?.isEliminated || updates[`players.${pid}.isEliminated`] || eliminatedThisTurn === pid || (isCorsa && isTournamentMatch && newFinishOrder.includes(pid));
              
-             if (!extraTurn) {
+             // A completed board/race must not be reopened by a new round or weather.
+             const terminalAtStart = isModeInfezione ? false : isCorsa
+                 ? (isTournamentMatch ? newFinishOrder.length >= Math.max(1, Math.floor(matchPlayerOrder.length / 2))
+                     : matchPlayerOrder.some(pid => (room.players[pid]?.tiles || 0) >= boardSize))
+                 : Object.values(currentBoard).every(cell => cell?.isWall || cell?.owner);
+             if (!terminalAtStart && (!extraTurn || checkIsOut(turnOrder[nextIdx]))) {
                  let loopCount = 0;
                  do {
                      nextIdx = (nextIdx + 1) % turnOrder.length;
@@ -2001,7 +2010,7 @@
              }
 
              // SPAWN STRUMENTI (Esclusi da modalità Corsa)
-             if (isHost && !updates.globalAction && !isCorsa) {
+             if (!terminalAtStart && isHost && !updates.globalAction && !isCorsa) {
                  const pCount = matchPlayerOrder.length;
                  const maxAllowed = isModeInfezione ? (pCount <= 4 ? 5 : (pCount <= 8 ? 10 : 15)) : 99;
                  const currItems = Object.values(currentBoard).filter(c => c.item).length;
@@ -2065,10 +2074,14 @@
               if (updates.board) updates.board = currentBoard;
               tx.update(boardRef, withoutOverlappingBoardPaths(updates));
              });
+             return true;
              } catch (error) {
                  console.error('Unable to advance turn', error);
-                 showNotif('Errore di sincronizzazione del turno. Riprova con Forza Skip.');
+                 if (attempt < 2) await new Promise(resolve => setTimeout(resolve, 600 * (attempt + 1)));
              }
+             }
+             showNotif('Errore di sincronizzazione del turno. Riprova con Forza Skip.');
+             return false;
            };
 
           const rollDice = async () => {
