@@ -52,7 +52,7 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, collection, arrayUnion } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, collection, arrayUnion, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         import React, { useState, useEffect, useMemo, useRef } from "react";
         import { createRoot } from "react-dom/client";
@@ -503,6 +503,26 @@
             await updateDoc(doc(getCollectionRef(), room.id), {
                 status: 'tournament_bracket', 'tournament.phases': newPhases, 'tournament.currentPhase': nextPhaseIdx, 'tournament.currentMatch': nextMatchIdx
             });
+        };        // A turn is identified by its revision, not just its player index.
+        const getTurnOrder = (state) => {
+            const participants = state.status.includes('match') ? (state.currentMatchPlayers || []) : (state.playerOrder || []);
+            const order = state.roundOrder || [];
+            return order.length === participants.length && new Set(order).size === participants.length && order.every(id => participants.includes(id)) ? order : participants;
+        };
+        const sameTurn = (live, expected) => live.status.startsWith('playing') && live.status === expected.status &&
+            (live.turnRevision || 0) === (expected.turnRevision || 0) &&
+            live.round === expected.round && live.turnIndex === expected.turnIndex &&
+            live.tournament?.currentPhase === expected.tournament?.currentPhase &&
+            live.tournament?.currentMatch === expected.tournament?.currentMatch &&
+            getTurnOrder(live)[live.turnIndex || 0] === getTurnOrder(expected)[expected.turnIndex || 0];
+
+        // Firestore must not receive a map and one of its child fields in the same write.
+        const withoutOverlappingBoardPaths = (patch) => {
+            const clean = { ...patch };
+            if (Object.prototype.hasOwnProperty.call(clean, 'board')) {
+                Object.keys(clean).filter(k => k.startsWith('board.')).forEach(k => delete clean[k]);
+            }
+            return clean;
         };
 
         // --- COMPONENTE CHAT ---
@@ -873,7 +893,7 @@
                 
                 const updates = { 
                     status: 'playing', turnIndex: 0, round: 1, actionState: 'rolling', movesLeft: 0, currentRoll: 0, currentEvent: null,
-                    eliminationRank: [], roundOrder: [...room.playerOrder]
+                    eliminationRank: [], roundOrder: [...room.playerOrder], turnRevision: (room.turnRevision || 0) + 1
                 };
 
                 let firstInfected = null;
@@ -1195,7 +1215,7 @@
                 const updates = { 
                     status: 'playing_match', turnIndex: 0, round: 1, actionState: 'rolling', movesLeft: 0, currentRoll: 0,
                     currentMatchPlayers: matchPlayers, currentMatchSize: dynamicSize, currentEvent: null,
-                    finishOrder: [],
+                     roundOrder: [...matchPlayers], turnRevision: (room.turnRevision || 0) + 1, finishOrder: [],
                     lastAction: { msg: `🎮 Il match inizia! Tocca a ${room.players[matchPlayers[0]]?.n}!`, id: Date.now() }
                 };
                 
@@ -1203,7 +1223,8 @@
                   updates[`players.${pid}.tiles`] = 1; updates[`players.${pid}.inventory`] = [];
                   updates[`players.${pid}.modifier`] = 0; updates[`players.${pid}.isTrapped`] = false;
                   updates[`players.${pid}.hasStregoneria`] = false;
-                  if (isMatchCorsa) updates[`players.${pid}.lane`] = idx;
+                   updates[`players.${pid}.isEliminated`] = false;
+                   if (isMatchCorsa) updates[`players.${pid}.lane`] = idx;
                   if (spawns[idx]) { board[`${spawns[idx]}`] = { owner: pid, item: null, isSpawn: true, isWall: false }; }
                 });
                 updates.board = board; 
@@ -1217,7 +1238,7 @@
                 const dynamicSize = matchPlayers.length === 2 ? 8 : (matchPlayers.length >= 16 ? 18 : (matchPlayers.length >= 8 ? 14 : 10));
                 let fakeBoard = generateBoard(dynamicSize, isMatchCorsa ? 'corsa' : room.config.shape, false, matchPlayers.length);
 
-                const updates = { status: 'match_finished', board: fakeBoard, currentMatchPlayers: matchPlayers, currentMatchSize: dynamicSize, turnIndex: 0, actionState: 'rolling' };
+                const updates = { status: 'match_finished', board: fakeBoard, currentMatchPlayers: matchPlayers, currentMatchSize: dynamicSize, roundOrder: [...matchPlayers], finishOrder: [], turnIndex: 0, actionState: 'finished', movesLeft: 0, currentRoll: 0, turnRevision: (room.turnRevision || 0) + 1 };
                 const tilesCount = {}; matchPlayers.forEach(p => tilesCount[p] = 0);
 
                 if (isMatchCorsa) {
@@ -1402,7 +1423,7 @@
           const isHost = room.hostId === user.uid;
           const isTournamentMatch = room.status.includes('match');
           const isCorsa = room.config.mode === 'corsa' || (isTournamentMatch && room.config.tournamentStyle === 'corsa');
-          const matchPlayerOrder = room.roundOrder || (isTournamentMatch ? room.currentMatchPlayers : room.playerOrder) || [];
+          const matchPlayerOrder = getTurnOrder(room);
           const boardSize = isTournamentMatch ? (room.currentMatchSize || room.config.size) : room.config.size;
           const isModeInfezione = room.config.mode === 'infezione';
           const activeItems = isModeInfezione ? INF_ITEMS : ITEMS;
@@ -1441,7 +1462,7 @@
               setTimeLeft(30);
               setTargetAction(null);
               setUsingItemSlot(null);
-          }, [room?.turnIndex, room?.round, room?.actionState, activePlayerId]);
+          }, [room?.turnIndex, room?.round, room?.turnRevision, room?.actionState, activePlayerId]);
 
           useEffect(() => {
               if (isGameEnded || !activePlayerId || activePlayer?.isBot || timeLeft <= 0) return;
@@ -1461,6 +1482,17 @@
             if (!isHost || !activePlayer?.isBot || !room.status.startsWith('playing') || activePlayer?.isEliminated) return;
 
             let isCancelled = false;
+            const writeBotUpdate = async (patch) => {
+                if (isCancelled) return false;
+                const accepted = await runTransaction(db, async tx => {
+                    const snap = await tx.get(boardRef);
+                    if (!snap.exists() || isCancelled || !sameTurn(snap.data(), room)) return false;
+                    tx.update(boardRef, withoutOverlappingBoardPaths(patch));
+                    return true;
+                });
+                if (!accepted) isCancelled = true;
+                return accepted;
+            };
 
             const botPlay = async () => {
               const delay = (ms) => new Promise(res => setTimeout(res, ms));
@@ -1471,8 +1503,8 @@
               const updates = {};
               
               // STREGONERIA PRE-LANCIO
-              if (activePlayer?.hasStregoneria && !isModeInfezione) {
-                  const baseRoll = Math.floor(Math.random() * 6) + 1;
+              if (room.actionState === 'rolling' && activePlayer?.hasStregoneria && !isModeInfezione) {
+                   const baseRoll = Math.floor(Math.random() * 6) + 1;
                   const totalRoll = Math.max(1, baseRoll + (activePlayer?.modifier || 0));
                   
                   let currentBoard = { ...(room.board || {}) };
@@ -1496,9 +1528,8 @@
                   updates[`players.${activePlayerId}.modifier`] = 0;
                   updates.globalAction = { msg: `🔮 La Stregoneria distrugge ${toDestroy.length} territori di ${activePlayer?.n}!`, id: Date.now() };
                   
-                  await updateDoc(boardRef, updates);
-                  await nextTurn();
-                  return;
+                  if (await writeBotUpdate(updates)) await nextTurn();
+                   return;
               }
 
               // CONTROLLO MOSSE POSSIBILI
@@ -1517,17 +1548,18 @@
               const mod = activePlayer?.modifier || 0;
               const totalRoll = Math.max(1, baseRoll + mod);
               
-              await updateDoc(boardRef, { 
-                  actionState: 'moving', currentRoll: totalRoll, movesLeft: totalRoll, [`players.${activePlayerId}.modifier`]: 0,
-                  lastAction: { msg: `🎲 ${activePlayer?.n} lancia un ${totalRoll}!`, id: Date.now() }
-              });
+              const resuming = room.actionState === 'moving' || room.actionState === 'items_or_end';
+               if (!resuming && !await writeBotUpdate({
+                   actionState: 'moving', currentRoll: totalRoll, movesLeft: totalRoll, [`players.${activePlayerId}.modifier`]: 0,
+                   lastAction: { msg: `🎲 ${activePlayer?.n} lancia un ${totalRoll}!`, id: Date.now() }
+               })) return;
 
-              let currentMoves = totalRoll;
+               let currentMoves = resuming ? (room.actionState === 'moving' ? (room.movesLeft || 0) : 0) : totalRoll;
               let currentBoard = { ...(room.board || {}) };
               let currentInv = [...(activePlayer?.inventory || [])];
 
               // UTILIZZO STRUMENTI (Prima di muoversi)
-              if (currentInv.length > 0 && room.currentEvent !== 'carestia') {
+              if (!resuming && currentInv.length > 0 && room.currentEvent !== 'carestia') {
                   const item = currentInv[0];
                   
                   if (!isModeInfezione) {
@@ -1641,9 +1673,11 @@
                            }
                       }
                   }
-                  currentInv.shift(); 
-                  updates[`players.${activePlayerId}.inventory`] = currentInv;
-              }
+                  currentInv.shift();
+                   updates[`players.${activePlayerId}.inventory`] = currentInv;
+                   updates.board = currentBoard;
+                   if (!await writeBotUpdate(updates)) return;
+               }
 
               // CICLO DI MOVIMENTO A PASSI
               while (currentMoves > 0 && !isCancelled) {
@@ -1753,20 +1787,25 @@
                   }
 
                   updates[`players.${activePlayerId}.inventory`] = currentInv;
-                  await updateDoc(boardRef, updates);
-              }
+                  if (!await writeBotUpdate(updates)) return;
+               }
 
-              if (isCancelled) return;
+               if (isCancelled) return;
 
-              updates.actionState = 'rolling';
-              updates.movesLeft = 0;
-              await updateDoc(boardRef, updates);
               await nextTurn();
-            };
+             };
 
-            botPlay();
-            return () => { isCancelled = true; }; 
-          }, [room.turnIndex, isHost, activePlayer?.isBot, room.config.botSpeed]);
+             // Recover the turn if an item write fails or a bot stops responding.
+             const recover = async (error) => {
+                 if (isCancelled) return;
+                 isCancelled = true;
+                 console.warn('Bot turn recovery', error);
+                 await nextTurn();
+             };
+             const watchdog = setTimeout(() => { void recover('timeout'); }, 30000);
+             botPlay().catch(recover).finally(() => clearTimeout(watchdog));
+             return () => { isCancelled = true; clearTimeout(watchdog); };
+           }, [room.status, room.turnIndex, room.round, room.turnRevision, isHost, activePlayerId, activePlayer?.isBot, activePlayer?.isEliminated]);
 
           const getPlayableTiles = (sourceId, currentBoard, size, invasionMode, actualPlayerId, isInfezione, playersState, round, currentPosOverride = null) => {
             const actId = actualPlayerId || sourceId;
@@ -1824,9 +1863,18 @@
           };
 
           const nextTurn = async (extraTurn = false) => {
-             let nextIdx = extraTurn ? room.turnIndex : room.turnIndex;
+             const expected = room;
+             try {
+             await runTransaction(db, async tx => {
+             const snap = await tx.get(boardRef);
+             if (!snap.exists() || !sameTurn(snap.data(), expected)) return;
+             const room = snap.data();
+             const matchPlayerOrder = getTurnOrder(room);
+             if (!matchPlayerOrder.length) return;
+             let turnOrder = [...matchPlayerOrder];
+             let nextIdx = room.turnIndex || 0;
              let nextRound = room.round;
-             const updates = {};
+             const updates = { turnRevision: (room.turnRevision || 0) + 1 };
              updates.currentEvent = null;
              let currentBoard = { ...(room.board || {}) };
              let eliminatedThisTurn = null;
@@ -1849,7 +1897,7 @@
              if (!extraTurn) {
                  let loopCount = 0;
                  do {
-                     nextIdx = (nextIdx + 1) % matchPlayerOrder.length;
+                     nextIdx = (nextIdx + 1) % turnOrder.length;
                      if (nextIdx === 0) {
                          nextRound++;
                          
@@ -1863,7 +1911,8 @@
                                  return ta - tb; 
                              });
                              updates.roundOrder = activePids;
-                             nextIdx = 0;
+                              turnOrder = activePids;
+                              nextIdx = 0;
                          }
 
                          // Clear Expired Builder Walls
@@ -1946,7 +1995,7 @@
                      loopCount++;
                      if(loopCount > matchPlayerOrder.length * 2) break; 
                  } while (
-                     checkIsOut(matchPlayerOrder[nextIdx])
+                     checkIsOut(turnOrder[nextIdx])
                      && matchPlayerOrder.filter(pid => !checkIsOut(pid)).length > 0
                  );
              }
@@ -1962,7 +2011,8 @@
                      const balancedTile = getBalancedEmptyTile(currentBoard);
                      if (balancedTile) {
                          const randomItem = activeItems[Math.floor(Math.random() * activeItems.length)].id;
-                         updates[`board.${balancedTile}.item`] = randomItem;
+                         currentBoard[balancedTile] = { ...currentBoard[balancedTile], item: randomItem };
+                          updates[`board.${balancedTile}.item`] = randomItem;
                          updates.globalAction = { msg: `🎁 Uno strumento è apparso sulla mappa!`, id: Date.now() };
                      }
                  }
@@ -1970,7 +2020,7 @@
 
              const activeAfterUpdates = matchPlayerOrder.filter(pid => !room.players[pid]?.isEliminated && !updates[`players.${pid}.isEliminated`] && pid !== eliminatedThisTurn);
              const totalTiles = Object.keys(currentBoard).filter(k => !currentBoard[k]?.isWall).length;
-             const ownedTiles = Object.values(currentBoard).filter(v => v?.owner).length;
+             const ownedTiles = Object.values(currentBoard).filter(v => v?.owner && !v.isWall).length;
              
              let gameOver = false;
              if (isModeInfezione) {
@@ -2004,14 +2054,22 @@
 
              if (gameOver) {
                  updates.status = room.status.includes('match') ? 'match_finished' : 'finished';
-                 await updateDoc(boardRef, updates);
+                  updates.actionState = 'finished'; updates.movesLeft = 0; updates.currentRoll = 0;
+                  if (updates.board) updates.board = currentBoard;
+                  tx.update(boardRef, withoutOverlappingBoardPaths(updates));
                  return;
              }
 
              updates.turnIndex = nextIdx; updates.round = nextRound; updates.actionState = 'rolling'; updates.movesLeft = 0; updates.currentRoll = 0;
-             if(!eliminatedThisTurn && !isModeInfezione) updates.lastAction = { msg: `👉 Tocca a ${room.players[matchPlayerOrder[nextIdx]]?.n}!`, id: Date.now() };
-             await updateDoc(boardRef, updates);
-          };
+             if(!eliminatedThisTurn && !isModeInfezione) updates.lastAction = { msg: `👉 Tocca a ${room.players[turnOrder[nextIdx]]?.n}!`, id: Date.now() };
+              if (updates.board) updates.board = currentBoard;
+              tx.update(boardRef, withoutOverlappingBoardPaths(updates));
+             });
+             } catch (error) {
+                 console.error('Unable to advance turn', error);
+                 showNotif('Errore di sincronizzazione del turno. Riprova con Forza Skip.');
+             }
+           };
 
           const rollDice = async () => {
             initAudio();
@@ -2179,7 +2237,7 @@
             }
           };
 
-          const endTurnBtn = () => { initAudio(); nextTurn(); };
+          const endTurnBtn = () => { if (!isMyTurn || isGameEnded) return; initAudio(); nextTurn(); };
 
           const useItem = async (slotIdx, itemId) => {
               if (!isMyTurn || isGameEnded) return;
@@ -2211,7 +2269,7 @@
                   setTargetAction('martello'); setUsingItemSlot({slot: slotIdx, left: 2}); showNotif("Scegli sulla mappa 2 caselle nemiche o muri da rompere!");
               }
               else if (itemId === 'jackpot' && room.actionState === 'items_or_end') {
-                  consumeItem(slotIdx); showNotif("JACKPOT! Giochi di nuovo!"); nextTurn(true); 
+                  await consumeItem(slotIdx); showNotif("JACKPOT! Giochi di nuovo!"); await nextTurn(true); 
               } 
               else if (itemId === 'conquista') {
                   let currentBoard = { ...(room.board || {}) };
@@ -2245,7 +2303,8 @@
           };
 
           const applyTargetItem = async (targetId) => {
-              if (targetId === user.uid) return showNotif("Non puoi selezionare te stesso!");
+               if (!isMyTurn || isGameEnded) return;
+               if (targetId === user.uid) return showNotif("Non puoi selezionare te stesso!");
               const updates = {}; const targetName = room.players[targetId]?.n; const targetPlayer = room.players[targetId];
               
               if (targetAction === 'teletrasporto') {
